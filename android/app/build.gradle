@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hamidyarali.multisportchampionship3d'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.hamidyarali.multisportchampionship3d'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv('MSC_KEYSTORE_PATH')
+            if (ksPath != null && !ksPath.isEmpty()) {
+                storeFile file(ksPath)
+                storePassword System.getenv('MSC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MSC_KEY_ALIAS')
+                keyPassword System.getenv('MSC_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (System.getenv('MSC_KEYSTORE_PATH') != null) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}

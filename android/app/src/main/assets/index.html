@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="مجموعه مسابقات ورزشی چندرشته‌ای؛ بازی آفلاین و رقابت‌های مهارتی">
+  <title>MULTI-SPORT CHAMPIONSHIP 3D</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandHome" aria-label="صفحه اصلی">
+        <img src="assets/icon-192.png" alt="لوگوی مسابقات ورزشی">
+        <span><b>MULTI-SPORT</b><small>CHAMPIONSHIP 3D</small></span>
+      </button>
+      <div class="top-actions">
+        <div class="currency"><span>★</span><b id="coinCount">120</b></div>
+        <button class="icon-btn" id="langBtn" aria-label="Change language">EN</button>
+        <button class="avatar" id="profileBtn" aria-label="Profile">HY</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="homeScreen" class="screen active">
+        <section class="hero">
+          <div class="hero-content">
+            <div class="eyebrow"><i></i><span data-i18n="heroEyebrow">فصل اول · رقابت را شروع کن</span></div>
+            <h1>MULTI-SPORT<br><em>CHAMPIONSHIP</em> <small>3D</small></h1>
+            <p data-i18n="heroDesc">یک قهرمانی، رشته‌های ورزشی بی‌شمار. مهارتت را ثابت کن و به اسطوره مسابقات تبدیل شو.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="playNow"><span>▶</span><span data-i18n="playNow">شروع مسابقه</span></button>
+              <button class="ghost-btn" id="howToPlay" data-i18n="howToPlay">راهنمای بازی</button>
+            </div>
+            <div class="hero-meta"><span>● <b data-i18n="offlineReady">قابل بازی آفلاین</b></span><span>◆ 17 <b data-i18n="sportsCount">رشته ورزشی</b></span></div>
+          </div>
+          <div class="hero-art"><img src="assets/hero-poster-source.png" alt="ورزشکاران و جام مسابقات چندرشته‌ای"></div>
+          <div class="hero-shade"></div>
+        </section>
+
+        <section class="section-heading">
+          <div><span class="section-kicker" data-i18n="chooseSport">رشته مورد علاقه‌ات را انتخاب کن</span><h2 data-i18n="sportsTitle">ورزش‌ها</h2></div>
+          <div class="filter-pills" id="sportFilters"><button class="filter active" data-filter="all" data-i18n="all">همه</button><button class="filter" data-filter="racket" data-i18n="racket">راکتی</button><button class="filter" data-filter="team" data-i18n="team">تیمی</button><button class="filter" data-filter="individual" data-i18n="individual">انفرادی</button></div>
+        </section>
+        <section id="sportsGrid" class="sports-grid" aria-live="polite"></section>
+
+        <section class="feature-row">
+          <article class="feature-card career-card"><div class="feature-icon">🏆</div><div><span data-i18n="careerLabel">مسیر قهرمانی</span><h3 data-i18n="careerTitle">حالت حرفه‌ای</h3><p data-i18n="careerDesc">رکورد بزن، امتیاز بگیر و پیشرفت کن.</p></div><button class="round-arrow" data-screen="career">↗</button></article>
+          <article class="feature-card tournament-card"><div class="feature-icon">🎖️</div><div><span data-i18n="tournamentLabel">رقابت بزرگ</span><h3 data-i18n="tournamentTitle">مسابقات قهرمانی</h3><p data-i18n="tournamentDesc">در جدول رقابت‌ها بالا برو.</p></div><button class="round-arrow" data-screen="tournament">↗</button></article>
+        </section>
+        <footer class="credits">Created by <strong>Hamid &amp; Hamed Yarali</strong> <span>·</span> © 2026</footer>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="screen-top"><button class="back-btn" id="backHome">← <span data-i18n="back">بازگشت</span></button><span class="live-tag"><i></i><span data-i18n="offlineMatch">مسابقه آفلاین</span></span></div>
+        <div class="game-layout">
+          <section class="game-main">
+            <div class="game-title-row"><div><span class="section-kicker" id="gameSportCategory">CHAMPIONSHIP EVENT</span><h2 id="gameSportName">بسکتبال</h2></div><div class="round-chip" id="gameModeLabel">مسابقه سریع</div></div>
+            <div class="arena-wrap"><canvas id="arenaCanvas" width="1100" height="590" aria-label="محیط مسابقه ورزشی"></canvas><div class="arena-overlay"><span id="arenaRound">ROUND 01</span><span>● LIVE</span></div></div>
+            <div class="score-strip"><div><small data-i18n="yourScore">امتیاز شما</small><b id="playerScore">0</b></div><div class="versus">VS</div><div><small data-i18n="opponent">حریف</small><b id="opponentScore">0</b></div><div class="timer-box"><small data-i18n="timeLeft">زمان باقی‌مانده</small><b id="timeLeft">45</b></div></div>
+            <div class="game-instruction" id="gameInstruction">برای اجرای حرکت، دکمه را در زمان مناسب لمس کن.</div>
+            <div class="control-panel" id="controlPanel">
+              <button class="control-secondary" id="secondaryAction">دفاع</button>
+              <button class="control-primary" id="primaryAction">شوت <span>⟶</span></button>
+              <button class="control-secondary" id="tertiaryAction">حرکت ویژه</button>
+            </div>
+            <div class="game-feedback" id="gameFeedback" aria-live="polite">آماده‌ای؟ مسابقه را شروع کن.</div>
+          </section>
+          <aside class="game-side">
+            <div class="side-card"><span class="side-kicker" data-i18n="matchGoal">هدف مسابقه</span><h3 id="goalTitle">بهترین امتیاز را ثبت کن</h3><p id="goalDesc">با زمان‌بندی دقیق امتیاز کسب کن.</p><div class="progress-track"><i id="goalProgress"></i></div><small id="goalProgressText">0 / 10</small></div>
+            <div class="side-card stat-card"><span class="side-kicker" data-i18n="matchStats">آمار مسابقه</span><div class="stat-line"><span data-i18n="attempts">تلاش‌ها</span><b id="attemptsStat">0</b></div><div class="stat-line"><span data-i18n="successes">حرکت موفق</span><b id="successStat">0</b></div><div class="stat-line"><span data-i18n="bestStreak">بهترین زنجیره</span><b id="streakStat">0</b></div></div>
+            <button class="outline-wide" id="restartGame" data-i18n="restart">شروع دوباره</button>
+            <button class="text-wide" id="exitGame" data-i18n="exitMatch">خروج از مسابقه</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="careerScreen" class="screen">
+        <div class="screen-top"><button class="back-btn" data-go-home>← <span data-i18n="back">بازگشت</span></button><span class="section-kicker">CAREER HUB</span></div>
+        <div class="page-heading"><span class="section-kicker" data-i18n="yourJourney">مسیر تو تا قهرمانی</span><h2 data-i18n="careerTitle">حالت حرفه‌ای</h2><p data-i18n="careerDescLong">پیشرفتت را در رشته‌های مختلف ثبت کن و رکوردهای جدید بساز.</p></div>
+        <div class="career-overview"><div class="career-level"><span>LEVEL</span><b id="careerLevel">01</b><small id="careerXP">0 XP</small></div><div class="career-xp"><span data-i18n="experience">امتیاز تجربه</span><div class="progress-track"><i id="xpProgress"></i></div><small id="xpText">0 / 500 XP</small></div><div class="career-trophy">🏆 <b id="careerWins">0</b><small data-i18n="wins">قهرمانی</small></div></div>
+        <h3 class="subheading" data-i18n="personalRecords">رکوردهای شخصی</h3><div id="recordsList" class="records-grid"></div>
+        <div class="profile-credit">Created by <strong>Hamid &amp; Hamed Yarali</strong></div>
+      </section>
+
+      <section id="tournamentScreen" class="screen">
+        <div class="screen-top"><button class="back-btn" data-go-home>← <span data-i18n="back">بازگشت</span></button><span class="section-kicker">CHAMPIONSHIP SERIES</span></div>
+        <div class="page-heading"><span class="section-kicker" data-i18n="tournamentLabel">رقابت بزرگ</span><h2 data-i18n="tournamentTitle">مسابقات قهرمانی</h2><p data-i18n="tournamentDescLong">در رویدادهای کوتاه شرکت کن، امتیاز بگیر و به فینال برس.</p></div>
+        <div class="event-banner"><div><span>SEASON 01</span><h3 data-i18n="seasonTitle">جام قهرمانان چندرشته‌ای</h3><p data-i18n="seasonDesc">سه مرحله رقابت برای رسیدن به عنوان قهرمانی.</p></div><div class="event-trophy">🏆</div></div>
+        <div class="event-list" id="eventList"></div>
+      </section>
+
+      <section id="profileScreen" class="screen">
+        <div class="screen-top"><button class="back-btn" data-go-home>← <span data-i18n="back">بازگشت</span></button><span class="section-kicker">ATHLETE PROFILE</span></div>
+        <div class="profile-panel"><div class="profile-avatar">HY</div><div><span class="section-kicker" data-i18n="athlete">ورزشکار</span><h2>Hamid &amp; Hamed Yarali</h2><p data-i18n="profileDescription">پروفایل محلی مسابقات · ذخیره روی دستگاه</p></div></div>
+        <div class="profile-fields"><label><span data-i18n="displayName">نام نمایشی</span><input id="displayName" maxlength="24" value="Hamid Yarali"></label><label><span data-i18n="favoriteSport">ورزش مورد علاقه</span><select id="favoriteSport"></select></label></div>
+        <button class="primary-btn save-profile" id="saveProfile" data-i18n="saveProfile">ذخیره پروفایل</button>
+        <div class="about-block"><h3 data-i18n="aboutGame">درباره بازی</h3><p>MULTI-SPORT CHAMPIONSHIP 3D</p><p>Created by <strong>Hamid &amp; Hamed Yarali</strong></p><small>Version 0.1.0 · Offline Prototype</small></div>
+      </section>
+
+      <section id="helpScreen" class="screen">
+        <div class="screen-top"><button class="back-btn" data-go-home>← <span data-i18n="back">بازگشت</span></button><span class="section-kicker">HOW TO PLAY</span></div>
+        <div class="page-heading"><span class="section-kicker" data-i18n="guide">راهنمای سریع</span><h2 data-i18n="howToPlay">راهنمای بازی</h2></div>
+        <div class="help-list"><article><b>01</b><div><h3 data-i18n="guideOneTitle">یک رشته انتخاب کن</h3><p data-i18n="guideOne">از صفحه اصلی یکی از ورزش‌ها را انتخاب کن و وارد مسابقه شو.</p></div></article><article><b>02</b><div><h3 data-i18n="guideTwoTitle">زمان‌بندی را یاد بگیر</h3><p data-i18n="guideTwo">در بیشتر چالش‌ها باید هنگام نزدیک‌شدن نشانگر به محدوده طلایی، دکمه اصلی را لمس کنی.</p></div></article><article><b>03</b><div><h3 data-i18n="guideThreeTitle">رکوردت را ثبت کن</h3><p data-i18n="guideThree">با موفقیت در مسابقه امتیاز و تجربه می‌گیری؛ پیشرفت روی همین دستگاه ذخیره می‌شود.</p></div></article></div>
+        <div class="notice"><b data-i18n="prototypeNoticeTitle">نسخه اولیه</b><p data-i18n="prototypeNotice">این نسخه یک نمونه اولیه آفلاین و قابل توسعه است. مسابقه‌ها به شکل چالش‌های مهارتی اجرا می‌شوند و هنوز شبیه‌ساز کامل سه‌بعدی هر رشته نیستند.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <button class="nav-item active" data-screen="home"><span>⌂</span><small data-i18n="home">خانه</small></button>
+      <button class="nav-item" data-screen="career"><span>🏆</span><small data-i18n="career">حرفه‌ای</small></button>
+      <button class="nav-item nav-play" data-screen="sports"><span>▶</span><small data-i18n="play">بازی</small></button>
+      <button class="nav-item" data-screen="tournament"><span>⚑</span><small data-i18n="events">رویدادها</small></button>
+      <button class="nav-item" data-screen="profile"><span>◉</span><small data-i18n="profile">پروفایل</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="resultModal" class="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="closeResult">×</button><div class="result-trophy">🏆</div><span class="section-kicker" data-i18n="matchComplete">پایان مسابقه</span><h2 id="resultTitle">آفرین!</h2><p id="resultDescription">عملکرد خوبی داشتی.</p><div class="result-numbers"><div><b id="resultScore">0</b><small data-i18n="yourScore">امتیاز شما</small></div><div><b id="resultXP">0</b><small>XP</small></div></div><button class="primary-btn" id="resultAgain" data-i18n="playAgain">مسابقه دوباره</button><button class="text-wide" id="resultHome" data-i18n="returnHome">بازگشت به خانه</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
